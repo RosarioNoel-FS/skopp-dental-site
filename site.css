@@ -426,3 +426,5 @@ h1, h2, h3 { text-wrap: balance; } .lead { text-wrap: pretty; }
 .calm-side img.clip.rv, #meet .rv > img.clip { clip-path: inset(3.7% round 20px); transform: scale(1.08); transition: opacity .55s ease, transform 1.6s cubic-bezier(.2,.7,.2,1), clip-path 1.6s cubic-bezier(.2,.7,.2,1); }
 .calm-side img.clip.rv.in, #meet .rv.in > img.clip { clip-path: inset(0 round 22px); transform: none; }
 @media (prefers-reduced-motion: reduce) { .calm-side img.clip.rv, #meet .rv > img.clip { clip-path: none; transform: none; transition: none; } }
+.no-ins { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(13,27,46,.12); font-size: 15px; line-height: 1.5; }
+.no-ins a { color: inherit; font-weight: 700; }

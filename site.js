@@ -49,7 +49,7 @@ document.querySelectorAll('.checker').forEach(f => {
     out.className = 'result ' + (hit ? 'yes' : 'no');
     out.textContent = hit
       ? 'Yes, ' + hit + ' is on our list. Call (718) 982-5230 and we\'ll check your benefits.'
-      : 'We don\'t see that one on our list. Call (718) 982-5230; we may still be able to help.';
+      : 'We don\'t see that one on our list. Call (718) 982-5230. With insurance or without, we\'ll still work with you.';
   };
   input.addEventListener('input', run);
   f.addEventListener('submit', e => { e.preventDefault(); run(); });
