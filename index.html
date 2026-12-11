@@ -28,7 +28,6 @@
     <div class="copy" id="hello">
       <h1>Come on in.</h1>
       <p>Family dentistry at 2040 Forest Ave, Staten Island</p>
-      <div class="cue">Scroll</div>
     </div>
 
     <div class="copy" id="inside">
@@ -175,11 +174,11 @@
 </main>
 
 <script>
-// scroll position picks which frame of the walk-in is drawn
+// the walk-in plays by itself once the frames have loaded; prog runs 0 -> 1
 const N = 96, walk = document.getElementById('walk'), cv = walk.querySelector('canvas'), ctx = cv.getContext('2d');
 const frames = Array.from({ length: N }, (_, i) => { const im = new Image(); im.src = 'frames/f' + String(i + 1).padStart(3, '0') + '.jpg'; im.onload = () => draw(true); return im; });
 const clamp01 = v => Math.min(1, Math.max(0, v || 0));   // || 0: a zero-height window gives 0/0 = NaN
-let shown = -1;
+let shown = -1, prog = 0;
 // the AI walk-in clip garbles the name on the wall, so the opening frame gets a crisp close-up drawn on top
 // (made by src/sign-fix from the end still). frame number: [x, y, w, h] in frame px
 const TILE = {1:[434,443,235,86]};
@@ -190,8 +189,7 @@ const blur = document.createElement('canvas');
 function size() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(true); }
 
 function draw(force) {
-  const r = walk.getBoundingClientRect();
-  const p = clamp01(-r.top / (r.height - innerHeight));
+  const p = clamp01(prog);
   walk.style.setProperty('--p', p.toFixed(4));
   const i = Math.round(clamp01((p - 0.04) / 0.86) * (N - 1));   // brief hold on the storefront, then on the waiting room
   console.assert(i >= 0 && i < N, 'walk frame out of range');
@@ -218,9 +216,18 @@ function draw(force) {
   shown = i;
 }
 
-addEventListener('scroll', () => requestAnimationFrame(() => draw(false)), { passive: true });
 addEventListener('resize', size);
 size();
+function play() {
+  if (play.on) return; play.on = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { prog = 1; return draw(true); }
+  const DUR = 7000, t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  const tick = now => { prog = ease(Math.min(1, (now - t0) / DUR)); draw(false); if (prog < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+// start when every frame is in, or after 5s so a slow connection still gets the intro
+Promise.all(frames.map(im => im.decode().catch(() => {}))).then(() => setTimeout(play, 600));
+setTimeout(play, 5000);
 </script>
 <script src="site.js"></script>
 </body>

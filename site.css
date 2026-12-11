@@ -9,7 +9,7 @@
   .call { background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
 
   /* the walk-in: a tall track, with the frame pinned while you scroll through it */
-  #walk { height: 420vh; position: relative; }
+  #walk { height: 100vh; height: 100svh; position: relative; }
   #walk .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   #walk canvas { width: 100%; height: 100%; display: block; }
   .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,12,28,.55) 0%, rgba(5,12,28,0) 30%, rgba(5,12,28,0) 60%, rgba(5,12,28,.6) 100%); }
