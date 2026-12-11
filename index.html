@@ -221,13 +221,13 @@ size();
 function play() {
   if (play.on) return; play.on = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { prog = 1; return draw(true); }
-  const DUR = 7000, t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  const DUR = 4000, t0 = performance.now(), ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
   const tick = now => { prog = ease(Math.min(1, (now - t0) / DUR)); draw(false); if (prog < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
-// start when every frame is in, or after 5s so a slow connection still gets the intro
-Promise.all(frames.map(im => im.decode().catch(() => {}))).then(() => setTimeout(play, 600));
-setTimeout(play, 5000);
+// start when every frame is in, or after 3s so a slow connection still gets the intro
+Promise.all(frames.map(im => im.decode().catch(() => {}))).then(() => setTimeout(play, 200));
+setTimeout(play, 3000);
 </script>
 <script src="site.js"></script>
 </body>
