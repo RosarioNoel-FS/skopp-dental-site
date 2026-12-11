@@ -1,0 +1,10 @@
+# working files, not part of the site
+frames-orig/
+src/
+share/
+/*.png
+walkin-v1.mp4
+site-v1-single-page.html
+whiten-test.html
+skopp-share.html
+.DS_Store

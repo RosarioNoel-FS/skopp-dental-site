@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restorative dentistry · Dr. Marshall S. Skopp, DMD · Staten Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* implant: a tall track; the drawing stays pinned while the parts come together */
+  #implants { height: 260vh; position: relative; background: var(--ink); color: #fff; scroll-margin-top: 0; }
+  #implants .stick { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 72px); align-items: center; padding: 90px clamp(16px, 6vw, 80px) 30px; max-width: 1240px; margin: 0 auto; }
+  #implants svg { width: 100%; max-height: 78vh; display: block; }
+  #implants .lead { color: #c4d0e3; }
+  .steps { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 12px; }
+  .steps li { padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,.06); color: #8d9bb3; transition: background .3s, color .3s; }
+  .steps li strong { display: block; font-size: 17px; }
+  .steps li.on { background: rgba(31,111,224,.28); color: #fff; }
+  .lbl { font: 700 32px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #9cc6ff; }
+  @media (max-width: 760px) {
+    #implants .stick { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; padding-top: 76px; }
+    #implants svg { max-height: 44vh; }
+    .lbl { font-size: 46px; }   /* the drawing is scaled to about a third on phones: 46 units is roughly 14px */
+    #implants h2 { font-size: 28px; }
+    #implants .lead { display: none; }
+    .steps { margin-top: 12px; gap: 6px; }
+    .steps li { padding: 9px 14px; font-size: 13px; } .steps li strong { font-size: 15px; }
+  }
+</style>
+</head>
+<body class="inner">
+
+<header>
+  <a class="mark" href="index.html">Marshall S. Skopp, DMD<small>FAMILY DENTAL CARE</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="about.html">About</a><a href="family.html">Family</a><a href="cosmetic.html">Cosmetic</a><a href="restorative.html" aria-current="page">Restorative</a><a href="index.html#plans">Insurance</a><a href="index.html#visit">Visit</a>
+  </nav>
+  <a class="call" href="tel:+17189825230">Call<span class="num"> (718) 982-5230</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</header>
+
+<main>
+<section class="page-hero light">
+  <div class="hero-rot rot"><img class="on" src="media/svc-crowns.jpg" alt="Porcelain crowns on a stone model" data-svc="Crowns" style="object-position:center"><img src="media/svc-inlays.jpg" alt="A stone model with a porcelain inlay, beside two instruments" data-svc="Inlays and onlays" style="object-position:center"><img src="media/svc-dentures.jpg" alt="A denture set on a towel" data-svc="Dentures" style="object-position:center"><img src="media/svc-rootcanal.jpg" alt="Root canal files in a stand on a tray" data-svc="Root canals" style="object-position:center"><img src="media/svc-implants.jpg" alt="A dental implant teaching model" data-svc="Implants" style="object-position:center"><span class="svc">Crowns</span></div>
+  <div class="wrap"><div class="inner-wrap">
+    <div class="eyebrow">Restorative dentistry</div>
+    <h1>Fix it so it lasts.</h1>
+    <p>When a tooth is broken, worn or missing, we rebuild it so you can chew, smile and stop thinking about it.</p>
+    <nav class="chips" aria-label="On this page"><a href="#implants">Implants</a><a href="#crowns">Crowns</a><a href="#inlays">Inlays and onlays</a><a href="#dentures">Dentures</a><a href="#rootcanal">Root canals</a></nav>
+  </div></div>
+</section>
+
+<section id="implants" style="--p:0">
+  <div class="stick">
+    <svg viewBox="250 0 680 1275" role="img" aria-label="An implant post, connector and crown coming together as you scroll">
+      <!-- three cut-outs of one render (src/implant-cut.py), placed where they sit once joined; JS lifts them apart -->
+      <g id="abut">
+        <image href="media/implant-abut.png" x="378" y="617" width="195" height="282"/>
+        <text class="lbl" x="690" y="778">Connector</text>
+      </g>
+      <g id="screw">
+        <image href="media/implant-post.png" x="379" y="772" width="192" height="491"/>
+        <text class="lbl" x="690" y="1010">Titanium post</text>
+      </g>
+      <g id="crown">
+        <image href="media/implant-crown.png" x="294" y="469" width="362" height="286"/>
+        <text class="lbl" x="690" y="622">Crown</text>
+      </g>
+    </svg>
+    <div>
+      <div class="eyebrow" style="color:#9cc6ff">Dental implants</div>
+      <h2 style="font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.05;margin-top:10px">A new tooth, built in three parts.</h2>
+      <p class="lead">An implant replaces a missing tooth from the root up, so it looks, feels and chews like the real thing. Scroll to put one together.</p>
+      <ol class="steps">
+        <li data-at="0.2"><strong>1. Titanium post</strong>Placed in the jawbone, where it fuses with the bone over a few months.</li>
+        <li data-at="0.5"><strong>2. Connector</strong>Attaches to the post and holds the new tooth.</li>
+        <li data-at="0.8"><strong>3. Crown</strong>A custom porcelain tooth matched to your smile.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <article class="tx rv" id="crowns">
+      <img class="clip" style="object-position:center 82%" src="media/svc-crowns.jpg" alt="Porcelain crowns on a stone model in a treatment room">
+      <div>
+        <div class="eyebrow">Crowns</div>
+        <h2>A strong cap for a weak tooth.</h2>
+        <p class="lead">A crown covers a tooth that's cracked, worn down or heavily filled, so it can handle chewing again. It's shaped and shaded to match the teeth around it.</p>
+        <div class="expect"><span>Two visits</span><span>Temporary crown in between</span><span>Often partly covered</span></div>
+        <p class="ai-note">AI-generated illustration.</p>
+      </div>
+    </article>
+
+    <article class="tx flip rv" id="inlays">
+      <img class="clip" style="object-position:center 82%" src="media/svc-inlays.jpg" alt="A stone model with a porcelain inlay, beside two instruments">
+      <div>
+        <div class="eyebrow">Inlays and onlays</div>
+        <h2>Bigger than a filling, smaller than a crown.</h2>
+        <p class="lead">When a cavity is too large for a filling but the rest of the tooth is healthy, a porcelain inlay or onlay fills the gap and keeps more of your natural tooth than a crown would.</p>
+        <div class="expect"><span>Two visits</span><span>Porcelain</span></div>
+      </div>
+    </article>
+
+    <article class="tx rv" id="dentures">
+      <div class="play" id="dentplay">
+        <div class="row" style="margin:0 0 12px"><button type="button" data-mode="partial" aria-pressed="true">Partial</button><button type="button" data-mode="full" aria-pressed="false">Full</button></div>
+        <div class="wipe" role="img" aria-label="An upper jaw with missing teeth, and the same jaw with a denture in place, compared with a slider">
+          <img class="b" src="media/denture-partial-before.jpg" alt="">
+          <img class="a" src="media/denture-partial-after.jpg" alt="">
+          <span class="bar"></span><span class="tag l">With denture</span><span class="tag r">Before</span>
+        </div>
+        <div class="row"><small>Gaps</small><input id="dent-r" type="range" min="0" max="100" value="12" aria-label="Compare before and with the denture"><small>Denture</small></div>
+        <p class="ai-note" id="dent-note" style="color:#dce6f5;font-size:15px;margin-top:10px"></p>
+        <p class="ai-note" style="color:#a9b6cb">Drag to compare. AI-generated illustration of a dental model.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Dentures</div>
+        <h2>A full smile again.</h2>
+        <p class="lead">Full or partial dentures replace several missing teeth at once. They're fitted to your mouth so they sit comfortably, and we adjust them until they feel right.</p>
+        <div class="expect"><span>Several fittings</span><span>Full or partial</span></div>
+      </div>
+    </article>
+
+    <article class="tx flip rv" id="rootcanal">
+      <div class="play" style="display:grid;gap:14px;align-content:center;min-height:280px">
+        <div class="eyebrow" style="color:#9cc6ff">Root canal, step by step</div>
+        <p style="font-size:18px;line-height:1.6;color:#dce6f5"><strong style="color:#fff">1.</strong> Numb the tooth.<br><strong style="color:#fff">2.</strong> Clean out the infected nerve inside.<br><strong style="color:#fff">3.</strong> Seal it and protect it, usually with a crown.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Root canals</div>
+        <h2>Save the tooth, stop the pain.</h2>
+        <p class="lead">When the nerve inside a tooth gets infected, a root canal cleans it out and seals it so you can keep the tooth. With good numbing, most people say it feels like a long filling.</p>
+        <div class="expect"><span>One or two visits</span><span>Numbing throughout</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--sky)">
+  <div class="wrap">
+    <div class="eyebrow rv">Questions</div>
+    <h2 class="rv" style="--d:1">Good to know.</h2>
+    <div class="faq rv" style="--d:2;margin-top:28px">
+      <details><summary>How long does an implant take?</summary><p>Usually a few months from start to finish, because the post needs time to fuse with the bone before the crown goes on.</p></details>
+      <details><summary>Will insurance cover a crown?</summary><p>Many plans cover part of a crown when it's needed to save a tooth. Use the checker below or call and we'll look it up.</p></details>
+      <details><summary>Do root canals hurt?</summary><p>The infection is what hurts. The treatment is done with the tooth fully numb, and most people feel relief afterward.</p></details>
+    </div>
+    <form class="checker rv" role="search" style="margin-left:0">
+      <label for="plan-q">Is my plan accepted?</label>
+      <div class="ck-row"><input id="plan-q" list="plan-list" autocomplete="off" placeholder="Type your plan or union, like Delta or NYPD"><button class="btn solid" type="submit">Check</button></div>
+      <p class="result" aria-live="polite"></p>
+      <datalist id="plan-list"></datalist>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">More care</div>
+    <div class="more"><a href="family.html">Family<span>Checkups, cleanings, kids</span></a><a href="cosmetic.html">Cosmetic<span>Whitening, veneers, bonding</span></a></div>
+  </div>
+</section>
+
+<section class="sec" id="cta">
+  <div class="wrap">
+    <h2 class="rv">Let's fix that tooth.</h2>
+    <div class="btns rv" style="--d:1"><a class="btn solid" href="tel:+17189825230">Call (718) 982-5230</a><a class="btn ghost" href="index.html#visit">Hours and directions</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>© Marshall S. Skopp, DMD · Family Dental Care · 2040 Forest Ave, Staten Island, NY 10303</span>
+  <a href="https://www.instagram.com/dr_skopp/">Instagram @dr_skopp</a>
+</footer>
+</main>
+
+<script src="site.js"></script>
+<script>
+// implant: scroll through the pinned section to move the parts from an exploded stack into place
+const imp = document.getElementById('implants');
+const parts = [['screw', -50, 0], ['abut', -227, .3], ['crown', -415, .6]];   // id, start offset, when it starts moving
+const steps = imp.querySelectorAll('.steps li');
+function build() {
+  const r = imp.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) || 0));
+  for (const [id, off, at] of parts) {
+    const k = Math.min(1, Math.max(0, (p - at) / .3)), e = 1 - Math.pow(1 - k, 3);
+    document.getElementById(id).setAttribute('transform', 'translate(0 ' + (off * (1 - e)).toFixed(1) + ')');
+  }
+  steps.forEach(li => li.classList.toggle('on', p >= +li.dataset.at - .2));
+}
+addEventListener('scroll', () => requestAnimationFrame(build), { passive: true });
+build();
+</script>
+<script>
+(() => {
+  const box = document.getElementById('dentplay'), w = box.querySelector('.wipe'), r = document.getElementById('dent-r');
+  const NOTE = {
+    partial: 'Partial: replacement teeth on a gum-colored base fill the gaps, held on by small clasps around your own teeth. It comes out for cleaning.',
+    full: 'Full: a complete set of teeth on a gum-colored base. It rests on the gums, held by a light suction.'};
+  const set = v => w.style.setProperty('--x', v + '%');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.mode;
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    w.querySelector('.b').src = `media/denture-${m}-before.jpg`;
+    w.querySelector('.a').src = `media/denture-${m}-after.jpg`;
+    document.getElementById('dent-note').textContent = NOTE[m];
+  }));
+  r.addEventListener('input', () => set(r.value));
+  // drag directly on the photo too
+  const drag = e => { const b = w.getBoundingClientRect(); r.value = Math.round(Math.min(100, Math.max(0, (e.clientX - b.left) / b.width * 100))); set(r.value); };
+  w.addEventListener('pointerdown', e => { w.setPointerCapture(e.pointerId); drag(e); });
+  w.addEventListener('pointermove', e => { if (w.hasPointerCapture(e.pointerId)) drag(e); });
+  set(r.value); document.getElementById('dent-note').textContent = NOTE.partial;
+  console.assert(w.style.getPropertyValue('--x') === '12%', 'denture wipe start');
+})();
+</script>
+</body>
+</html>
