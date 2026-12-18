@@ -428,3 +428,11 @@ h1, h2, h3 { text-wrap: balance; } .lead { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .calm-side img.clip.rv, #meet .rv > img.clip { clip-path: none; transform: none; transition: none; } }
 .no-ins { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(13,27,46,.12); font-size: 15px; line-height: 1.5; }
 .no-ins a { color: inherit; font-weight: 700; }
+
+/* insurance: PPO plans first, then union circles */
+.plan-head { margin-top: 44px; font-size: 20px; font-weight: 800; text-align: center; }
+.ppo { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+.ppo span { padding: 12px 22px; border-radius: 999px; background: #fff; border: 2px solid var(--blue); color: var(--blue); font-weight: 800; font-size: 18px; }
+.plan-head + .badges { margin-top: 18px; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; }
+.badge span { padding: 0 10px; line-height: 1.3; }
+@media (max-width: 760px) { .plan-head + .badges { grid-template-columns: repeat(3, minmax(0, 104px)); gap: 12px; } .plan-head + .badges .badge { width: 100%; max-width: none; } .badge span { padding: 0 6px; font-size: 10px; } }

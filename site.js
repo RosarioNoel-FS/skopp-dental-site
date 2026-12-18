@@ -22,12 +22,14 @@ if (menuBtn) menuBtn.addEventListener('click', () => {
 });
 
 // plans he takes (from his 2024 site); unions are matched by their common names too
-const PLANS = ['AARP', 'Aetna', 'AIG', 'Anthem', 'Assurant', 'Cigna', 'Blue Cross Blue Shield', 'CSEA', 'Delta Dental', 'GHI', 'Guardian', 'GEHA', 'Healthplex', 'Horizon', 'MetLife', 'PBA', 'Principal', 'SIDS', 'Sun Life', 'United Concordia', 'UnitedHealthcare'];
+const PLANS = ['MetLife', 'Cigna', 'Delta Dental', 'Aetna', 'CSEA', 'UFT', 'PBA', 'DSNY', 'FDNY', 'DEA', 'AARP', 'AIG', 'Anthem', 'Assurant', 'Blue Cross Blue Shield', 'Delta Dental', 'GHI', 'Guardian', 'GEHA', 'Healthplex', 'Horizon', 'Principal', 'SIDS', 'Sun Life', 'United Concordia', 'UnitedHealthcare'];
 const ALIASES = {
   'nypd': 'PBA', 'police': 'PBA', 'pba': 'PBA', 'bcbs': 'Blue Cross Blue Shield', 'blue cross': 'Blue Cross Blue Shield', 'blue shield': 'Blue Cross Blue Shield',
-  'local 3': 'Blue Cross Blue Shield', 'federal': 'Blue Cross Blue Shield', 'uft': 'Cigna', 'teachers': 'Cigna', 'united health': 'UnitedHealthcare', 'uhc': 'UnitedHealthcare',
+  'local 3': 'Blue Cross Blue Shield', 'federal': 'Blue Cross Blue Shield', 'teachers': 'UFT', 'sanitation': 'DSNY', 'fire': 'FDNY', 'detective': 'DEA', 'civil service': 'CSEA', 'united health': 'UnitedHealthcare', 'uhc': 'UnitedHealthcare',
   'emblem': 'GHI', 'met life': 'MetLife', 'sunlife': 'Sun Life', 'health plex': 'Healthplex', 'horizon bcbs': 'Horizon'
 };
+// unions and the carrier each one goes through, from Dr. Skopp's notes
+const CARRIER = { PBA: 'Cigna', DSNY: 'Delta and United', FDNY: 'MetLife', DEA: 'MetLife' };
 const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 function findPlan(q) {
   const n = norm(q);
@@ -36,7 +38,7 @@ function findPlan(q) {
   return PLANS.find(p => norm(p).includes(n) || n.includes(norm(p))) || null;
 }
 // self-check for the matcher
-console.assert(findPlan('NYPD') === 'PBA' && findPlan('delta') === 'Delta Dental' && findPlan('bcbs federal') === 'Blue Cross Blue Shield' && findPlan('Medicaid') === null && findPlan('a') === null, 'plan matcher');
+console.assert(findPlan('NYPD') === 'PBA' && findPlan('delta') === 'Delta Dental' && findPlan('bcbs federal') === 'Blue Cross Blue Shield' && findPlan('Medicaid') === null && findPlan('sanitation') === 'DSNY' && findPlan('teachers') === 'UFT' && findPlan('FDNY') === 'FDNY' && findPlan('a') === null, 'plan matcher');
 
 document.querySelectorAll('.checker').forEach(f => {
   const input = f.querySelector('input'), out = f.querySelector('.result');
@@ -48,7 +50,7 @@ document.querySelectorAll('.checker').forEach(f => {
     const hit = findPlan(q);
     out.className = 'result ' + (hit ? 'yes' : 'no');
     out.textContent = hit
-      ? 'Yes, ' + hit + ' is on our list. Call (718) 982-5230 and we\'ll check your benefits.'
+      ? 'Yes, ' + hit + (CARRIER[hit] ? ' (through ' + CARRIER[hit] + ')' : '') + ' is on our list. Call (718) 982-5230 and we\'ll check your benefits.'
       : 'We don\'t see that one on our list. Call (718) 982-5230. With insurance or without, we\'ll still work with you.';
   };
   input.addEventListener('input', run);
